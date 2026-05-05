@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Rao — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* =============================================
+   VARIABLES & RESET
+   ============================================= */
+:root {
+  --bg:          #0e0b08;
+  --bg-warm:     #17120d;
+  --cream:       #ede0cc;
+  --cream-dim:   #9a8a78;
+  --amber:       #c4956a;
+  --amber-lt:    #d4a97a;
+  --amber-dk:    #7a5535;
+  --border:      rgba(196,149,106,0.18);
+  --font-d:      'Cormorant Garant', serif;
+  --font-b:      'Jost', sans-serif;
+  --ease:        cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-b);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* =============================================
+   CUSTOM CURSOR
+   ============================================= */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--amber); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, opacity .2s;
+}
+.cursor-ring {
+  position: fixed; width: 32px; height: 32px;
+  border: 1px solid rgba(196,149,106,.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all .12s ease;
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 30px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .5s var(--ease), padding .4s var(--ease),
+              border-color .5s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(14,11,8,.93);
+  backdrop-filter: blur(14px);
+  padding: 18px 64px;
+  border-bottom-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--font-d);
+  font-size: 1.45rem; font-weight: 300;
+  letter-spacing: .32em; text-transform: uppercase;
+}
+.nav-logo em { color: var(--amber); font-style: normal; }
+
+.nav-links { display: flex; gap: 38px; list-style: none; }
+.nav-links a {
+  font-size: .65rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--cream-dim);
+  transition: color .35s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute;
+  bottom: -4px; left: 0; width: 0; height: 1px;
+  background: var(--amber); transition: width .35s var(--ease);
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--cream); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none; flex-direction: column;
+  gap: 5px; background: none; border: none;
+  cursor: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 1px;
+  background: var(--cream); transition: all .35s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.mobile-nav {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(14,11,8,.97);
+  z-index: 490; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 40px; opacity: 0; pointer-events: none;
+  transition: opacity .4s;
+}
+.mobile-nav.open { opacity: 1; pointer-events: all; }
+.mobile-nav a {
+  font-family: var(--font-d); font-size: 2.4rem;
+  font-weight: 300; letter-spacing: .1em; color: var(--cream);
+  transition: color .3s;
+}
+.mobile-nav a:hover { color: var(--amber); }
+
+/* =============================================
+   HERO SLIDESHOW
+   ============================================= */
+#home {
+  position: relative; height: 100vh; overflow: hidden;
+}
+.slides-wrapper { position: absolute; inset: 0; }
+
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1.6s ease;
+}
+.slide.active { opacity: 1; }
+
+/* Slide background images (placeholder gradients — replace with your photos) */
+.slide-bg {
+  width: 100%; height: 100%; position: relative;
+}
+.slide:nth-child(1) .slide-bg { background: radial-gradient(ellipse at 28% 62%, #a37040 0%, #4f2610 50%, #0e0b08 100%); }
+.slide:nth-child(2) .slide-bg { background: radial-gradient(ellipse at 72% 38%, #6b8b5a 0%, #1f3010 50%, #0e0b08 100%); }
+.slide:nth-child(3) .slide-bg { background: radial-gradient(ellipse at 48% 58%, #8c5c3a 0%, #301808 50%, #0e0b08 100%); }
+.slide:nth-child(4) .slide-bg { background: radial-gradient(ellipse at 22% 44%, #b58040 0%, #3c2608 50%, #0e0b08 100%); }
+.slide:nth-child(5) .slide-bg { background: radial-gradient(ellipse at 78% 56%, #5a5080 0%, #181228 50%, #0e0b08 100%); }
+
+/* Grain texture */
+.slide-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  opacity: .5; pointer-events: none;
+}
+
+/* Placeholder image hint */
+.ph-hint {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center; opacity: .12; pointer-events: none;
+  user-select: none;
+}
+.ph-hint svg { width: 48px; height: 48px; margin: 0 auto 10px; fill: var(--cream); }
+.ph-hint p {
+  font-size: .6rem; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--cream);
+}
+
+/* Gradient overlay */
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(14,11,8,.88) 0%,
+    rgba(14,11,8,.18) 45%,
+    rgba(14,11,8,.32) 100%
+  );
+}
+
+/* Hero text */
+.hero-content {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  padding: 0 80px 90px;
+}
+.slide-eyebrow {
+  font-size: .58rem; letter-spacing: .38em;
+  text-transform: uppercase; color: var(--amber);
+  display: block; margin-bottom: 18px;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .9s .2s ease, transform .9s .2s ease;
+}
+.slide-heading {
+  font-family: var(--font-d); font-size: clamp(2.8rem,7vw,6.5rem);
+  font-weight: 300; line-height: 1.06; color: var(--cream);
+  max-width: 680px;
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .9s .4s ease, transform .9s .4s ease;
+}
+.slide-sub {
+  font-size: .72rem; letter-spacing: .2em; color: var(--cream-dim);
+  margin-top: 26px; display: block;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .9s .6s ease, transform .9s .6s ease;
+}
+.slide.active .slide-eyebrow,
+.slide.active .slide-heading,
+.slide.active .slide-sub {
+  opacity: 1; transform: translateY(0);
+}
+
+/* Slide dots */
+.slide-dots {
+  position: absolute; bottom: 44px; right: 80px; z-index: 4;
+  display: flex; gap: 10px;
+}
+.dot {
+  width: 22px; height: 2px;
+  background: rgba(255,255,255,.28); cursor: pointer;
+  transition: width .4s var(--ease), background .4s;
+}
+.dot.active { width: 40px; background: var(--amber); }
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute; bottom: 48px; left: 80px; z-index: 4;
+  display: flex; align-items: center; gap: 14px; opacity: .45;
+}
+.scroll-line {
+  width: 1px; height: 48px; background: var(--cream);
+  animation: pulse-line 2s ease infinite;
+}
+@keyframes pulse-line {
+  0%,100% { height: 48px; opacity: .5; }
+  50%      { height: 64px; opacity: 1; }
+}
+.scroll-text {
+  font-size: .52rem; letter-spacing: .32em;
+  text-transform: uppercase; color: var(--cream);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+
+/* =============================================
+   SECTION COMMONS
+   ============================================= */
+section { padding: 110px 80px; }
+.s-tag {
+  font-size: .58rem; letter-spacing: .42em;
+  text-transform: uppercase; color: var(--amber);
+  display: block; margin-bottom: 14px;
+}
+.s-rule { width: 52px; height: 1px; background: var(--amber); margin-bottom: 22px; }
+.s-title {
+  font-family: var(--font-d); font-size: clamp(2.2rem,3.8vw,3.8rem);
+  font-weight: 300; line-height: 1.1; color: var(--cream);
+  margin-bottom: 56px;
+}
+
+/* =============================================
+   GALLERY
+   ============================================= */
+#gallery { background: var(--bg-warm); }
+
+.category-tabs {
+  display: flex; gap: 0; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 46px;
+}
+.tab-btn {
+  background: none; border: none;
+  padding: 12px 30px 12px 0;
+  font-family: var(--font-b); font-size: .62rem;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: var(--cream-dim); cursor: none;
+  position: relative; transition: color .35s;
+}
+.tab-btn::after {
+  content: ''; position: absolute;
+  bottom: -1px; left: 0;
+  width: 0; height: 2px; background: var(--amber);
+  transition: width .35s var(--ease);
+}
+.tab-btn.active { color: var(--cream); }
+.tab-btn.active::after { width: 75%; }
+
+/* Masonry */
+.masonry-grid { columns: 3; column-gap: 10px; }
+.masonry-item {
+  break-inside: avoid; margin-bottom: 10px;
+  position: relative; overflow: hidden; display: block;
+  cursor: none;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.masonry-item.visible { opacity: 1; transform: translateY(0); }
+.masonry-item.hidden { display: none; }
+
+.img-ph {
+  width: 100%; position: relative; overflow: hidden;
+}
+.img-ph-inner {
+  width: 100%; transition: transform .65s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.masonry-item:hover .img-ph-inner { transform: scale(1.05); }
+
+/* Add image instructions inside placeholder */
+.ph-inner-label {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center; opacity: .12; pointer-events: none;
+}
+.ph-inner-label svg { width: 28px; height: 28px; fill: var(--cream); margin: 0 auto 6px; }
+.ph-inner-label span { font-size: .5rem; letter-spacing: .25em; text-transform: uppercase; }
+
+.item-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,11,8,.72) 0%, transparent 55%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 18px;
+}
+.masonry-item:hover .item-overlay { opacity: 1; }
+.item-lbl { font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; color: var(--amber); }
+
+/* =============================================
+   ABOUT
+   ============================================= */
+#about {
+  display: grid; grid-template-columns: 5fr 6fr;
+  gap: 90px; align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img {
+  width: 100%; aspect-ratio: 3/4;
+  background: radial-gradient(ellipse at 42% 38%, #6b4a2a 0%, #2a1505 68%, #0e0b08 100%);
+  position: relative; overflow: hidden;
+}
+.about-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(196,149,106,.06) 0%, transparent 55%);
+}
+.about-img-hint {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center; opacity: .1; pointer-events: none;
+}
+.about-img-hint svg { width: 40px; height: 40px; fill: var(--cream); margin: 0 auto 8px; display: block; }
+.about-img-hint p { font-size: .55rem; letter-spacing: .28em; text-transform: uppercase; }
+.about-frame {
+  position: absolute;
+  top: 18px; left: 18px; right: -18px; bottom: -18px;
+  border: 1px solid var(--border); z-index: -1;
+}
+.about-text { padding: 10px 0; }
+.about-quote {
+  font-family: var(--font-d); font-size: clamp(1.4rem,2.2vw,2rem);
+  font-style: italic; font-weight: 300; line-height: 1.6;
+  color: var(--cream); margin-bottom: 36px;
+  position: relative; padding-left: 28px;
+}
+.about-quote::before {
+  content: '\201C'; position: absolute;
+  left: 0; top: -6px; font-size: 3.8rem;
+  color: var(--amber); font-family: var(--font-d);
+  line-height: 1; opacity: .55;
+}
+.about-body {
+  font-size: .82rem; line-height: 1.95;
+  color: var(--cream-dim); margin-bottom: 22px;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 28px; margin-top: 48px; padding-top: 38px;
+  border-top: 1px solid var(--border);
+}
+.stat-n {
+  font-family: var(--font-d); font-size: 2.4rem;
+  font-weight: 300; color: var(--amber); display: block;
+}
+.stat-l {
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--cream-dim);
+  margin-top: 4px; display: block;
+}
+.btn-outline {
+  display: inline-block; margin-top: 40px;
+  padding: 14px 38px;
+  border: 1px solid var(--amber); color: var(--amber);
+  font-family: var(--font-b); font-size: .62rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  transition: all .35s var(--ease); cursor: none;
+}
+.btn-outline:hover { background: var(--amber); color: var(--bg); }
+
+/* =============================================
+   BLOG / JOURNAL
+   ============================================= */
+#blog { background: var(--bg-warm); }
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.blog-card {
+  border: 1px solid var(--border); overflow: hidden;
+  transition: border-color .35s, transform .4s var(--ease); cursor: none;
+}
+.blog-card:hover { border-color: var(--amber); transform: translateY(-7px); }
+.blog-thumb {
+  width: 100%; aspect-ratio: 16/10;
+  position: relative; overflow: hidden;
+}
+.blog-thumb-inner {
+  width: 100%; height: 100%;
+  transition: transform .6s ease;
+}
+.blog-card:hover .blog-thumb-inner { transform: scale(1.07); }
+.bt1 { background: radial-gradient(ellipse at 40% 50%, #8b5a28 0%, #2a1508 78%, #0e0b08 100%); }
+.bt2 { background: radial-gradient(ellipse at 62% 38%, #5a7a48 0%, #162008 78%, #0e0b08 100%); }
+.bt3 { background: radial-gradient(ellipse at 34% 64%, #6a88b0 0%, #101e2a 78%, #0e0b08 100%); }
+
+.blog-body { padding: 28px 26px; }
+.blog-meta { font-size: .56rem; letter-spacing: .26em; text-transform: uppercase; color: var(--amber); margin-bottom: 13px; }
+.blog-title {
+  font-family: var(--font-d); font-size: 1.38rem;
+  font-weight: 400; line-height: 1.3;
+  color: var(--cream); margin-bottom: 13px;
+}
+.blog-excerpt { font-size: .76rem; line-height: 1.85; color: var(--cream-dim); margin-bottom: 20px; }
+.blog-more {
+  font-size: .58rem; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--amber); display: inline-block;
+}
+.blog-more::after { content: ' →'; transition: letter-spacing .3s; }
+.blog-card:hover .blog-more::after { letter-spacing: .1em; }
+
+/* =============================================
+   CONTACT
+   ============================================= */
+#contact { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-info { padding-top: 8px; }
+.contact-intro {
+  font-family: var(--font-d); font-size: clamp(1.3rem,1.9vw,1.75rem);
+  font-style: italic; font-weight: 300; line-height: 1.65;
+  color: var(--cream); margin-bottom: 48px;
+}
+.c-row {
+  display: flex; gap: 22px; align-items: flex-start;
+  padding: 26px 0; border-bottom: 1px solid var(--border);
+}
+.c-label {
+  font-size: .58rem; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--amber); min-width: 80px; padding-top: 2px;
+}
+.c-val { font-size: .82rem; color: var(--cream-dim); line-height: 1.75; }
+
+.contact-form { display: flex; flex-direction: column; gap: 22px; }
+.f-group { display: flex; flex-direction: column; gap: 7px; }
+.f-label { font-size: .56rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cream-dim); }
+.f-input {
+  background: transparent; border: 1px solid var(--border);
+  padding: 13px 17px; color: var(--cream);
+  font-family: var(--font-b); font-size: .82rem; font-weight: 300;
+  outline: none; transition: border-color .35s; cursor: none;
+}
+.f-input:focus { border-color: var(--amber); }
+.f-input::placeholder { color: rgba(154,138,120,.38); }
+textarea.f-input { resize: vertical; min-height: 138px; }
+.btn-submit {
+  background: var(--amber); border: none;
+  padding: 15px 50px; color: var(--bg);
+  font-family: var(--font-b); font-size: .62rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  cursor: none; transition: all .35s var(--ease);
+  align-self: flex-start;
+}
+.btn-submit:hover { background: var(--amber-lt); transform: translateX(5px); }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  padding: 38px 80px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 20px;
+}
+.f-logo {
+  font-family: var(--font-d); font-size: .95rem;
+  letter-spacing: .32em; text-transform: uppercase; color: var(--cream-dim);
+}
+.f-copy { font-size: .56rem; letter-spacing: .14em; color: var(--cream-dim); opacity: .42; }
+.f-social { display: flex; gap: 24px; }
+.f-social a {
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--cream-dim); transition: color .32s;
+}
+.f-social a:hover { color: var(--amber); }
+
+/* =============================================
+   SCROLL REVEAL
+   ============================================= */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 960px) {
+  nav { padding: 20px 32px; }
+  nav.scrolled { padding: 14px 32px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 80px 32px; }
+  #about, #contact { grid-template-columns: 1fr; }
+  .about-frame { display: none; }
+  .masonry-grid { columns: 2; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .hero-content { padding: 0 32px 64px; }
+  .slide-dots { right: 32px; }
+  .scroll-hint { left: 32px; }
+  footer { flex-direction: column; text-align: center; padding: 36px 32px; }
+}
+@media (max-width: 540px) {
+  .masonry-grid { columns: 1; }
+  .about-stats { grid-template-columns: repeat(2,1fr); }
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     CURSOR
+     ============================================= -->
+<div class="cursor"     id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- =============================================
+     NAVIGATION
+     ============================================= -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">Deepak <em>Rao</em></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home"    class="active">Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Journal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home"    class="mn-link">Home</a>
+  <a href="#gallery" class="mn-link">Gallery</a>
+  <a href="#about"   class="mn-link">About</a>
+  <a href="#blog"    class="mn-link">Journal</a>
+  <a href="#contact" class="mn-link">Contact</a>
+</div>
+
+<!-- =============================================
+     HERO SLIDESHOW
+     ============================================= -->
+<section id="home">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- SLIDE 1 — Landscape -->
+    <div class="slide active">
+      <div class="slide-bg">
+        <!--
+          ╔══════════════════════════════════════════╗
+          ║  TO ADD YOUR IMAGE:                       ║
+          ║  Delete the <div class="ph-hint">...</div>║
+          ║  and add:                                 ║
+          ║  <img src="slides/slide1.jpg"             ║
+          ║       alt="Landscape"                     ║
+          ║       style="width:100%;height:100%;      ║
+          ║       object-fit:cover;display:block;">   ║
+          ╚══════════════════════════════════════════╝
+        -->
+        <div class="ph-hint">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>Add slide image here</p>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="slide-eyebrow">Landscapes · Rajasthan</span>
+        <h1 class="slide-heading">Where Light<br>Meets the Horizon</h1>
+        <span class="slide-sub">A journey through earth, sky &amp; silence</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 — Wildlife -->
+    <div class="slide">
+      <div class="slide-bg">
+        <div class="ph-hint">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>Add slide image here</p>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="slide-eyebrow">Wildlife · Sundarbans</span>
+        <h1 class="slide-heading">The Wild Ones<br>in Their Kingdom</h1>
+        <span class="slide-sub">Stories told through stillness</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 — Portraits -->
+    <div class="slide">
+      <div class="slide-bg">
+        <div class="ph-hint">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>Add slide image here</p>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="slide-eyebrow">Portraits · Varanasi</span>
+        <h1 class="slide-heading">Faces That<br>Hold Centuries</h1>
+        <span class="slide-sub">Every line, a story untold</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 — Travel -->
+    <div class="slide">
+      <div class="slide-bg">
+        <div class="ph-hint">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>Add slide image here</p>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="slide-eyebrow">Travel · Himalayas</span>
+        <h1 class="slide-heading">Above the Clouds,<br>Below the Stars</h1>
+        <span class="slide-sub">Wandering where maps end</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 — Street -->
+    <div class="slide">
+      <div class="slide-bg">
+        <div class="ph-hint">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>Add slide image here</p>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="slide-eyebrow">Street · Mumbai</span>
+        <h1 class="slide-heading">The City Breathes<br>in Colour</h1>
+        <span class="slide-sub">Life unguarded, beauty unplanned</span>
+      </div>
+    </div>
+
+  </div><!-- /slides-wrapper -->
+
+  <div class="slide-dots" id="slideDots"></div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- =============================================
+     GALLERY
+     ============================================= -->
+<section id="gallery">
+  <span class="s-tag reveal">Portfolio</span>
+  <div class="s-rule reveal"></div>
+  <h2 class="s-title reveal">Gallery</h2>
+
+  <div class="category-tabs reveal">
+    <button class="tab-btn active" data-cat="all">All Work</button>
+    <button class="tab-btn" data-cat="landscapes">Landscapes</button>
+    <button class="tab-btn" data-cat="portraits">Portraits</button>
+    <button class="tab-btn" data-cat="wildlife">Wildlife</button>
+    <button class="tab-btn" data-cat="travel">Travel</button>
+    <button class="tab-btn" data-cat="street">Street</button>
+  </div>
+
+  <div class="masonry-grid" id="masonryGrid">
+    <!--
+      Gallery items are generated by JavaScript below.
+      To add your own photos, find the galleryData array
+      in the <script> section and add your image paths.
+    -->
+  </div>
+</section>
+
+<!-- =============================================
+     ABOUT
+     ============================================= -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <div class="about-img">
+      <!--
+        TO ADD YOUR PORTRAIT:
+        Delete the <div class="about-img-hint">...</div>
+        and add:
+        <img src="portrait.jpg" alt="Deepak Rao"
+             style="width:100%;height:100%;object-fit:cover;display:block;">
+      -->
+      <div class="about-img-hint">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        <p>Your portrait here</p>
+      </div>
+    </div>
+    <div class="about-frame"></div>
+  </div>
+
+  <div class="about-text reveal">
+    <span class="s-tag">About</span>
+    <div class="s-rule"></div>
+    <h2 class="s-title" style="margin-bottom:26px">Deepak Rao</h2>
+    <p class="about-quote">Light does not simply illuminate — it reveals what was always waiting to be seen.</p>
+    <p class="about-body">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+    <p class="about-body">
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-n">12+</span>
+        <span class="stat-l">Years Active</span>
+      </div>
+      <div>
+        <span class="stat-n">40+</span>
+        <span class="stat-l">Countries</span>
+      </div>
+      <div>
+        <span class="stat-n">200+</span>
+        <span class="stat-l">Published</span>
+      </div>
+    </div>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<!-- =============================================
+     JOURNAL / BLOG
+     ============================================= -->
+<section id="blog">
+  <span class="s-tag reveal">Journal</span>
+  <div class="s-rule reveal"></div>
+  <h2 class="s-title reveal">Stories &amp; Reflections</h2>
+
+  <div class="blog-grid reveal">
+    <article class="blog-card">
+      <div class="blog-thumb">
+        <div class="blog-thumb-inner bt1">
+          <!-- Replace with: <img src="blog/post1.jpg" alt="Thar Desert"> -->
+        </div>
+      </div>
+      <div class="blog-body">
+        <p class="blog-meta">Landscapes · May 2025</p>
+        <h3 class="blog-title">Chasing Golden Hour in the Thar Desert</h3>
+        <p class="blog-excerpt">There is a particular silence that descends on the dunes just before the sun dissolves — a silence that asks you to put down the camera and simply breathe.</p>
+        <span class="blog-more">Read More</span>
+      </div>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-thumb">
+        <div class="blog-thumb-inner bt2">
+          <!-- Replace with: <img src="blog/post2.jpg" alt="Sundarbans"> -->
+        </div>
+      </div>
+      <div class="blog-body">
+        <p class="blog-meta">Wildlife · March 2025</p>
+        <h3 class="blog-title">Three Weeks in the Sundarbans: Patience &amp; Tigers</h3>
+        <p class="blog-excerpt">The mangrove forest doesn't reveal itself easily. It demands that you slow down, surrender to its rhythm, and earn every glimpse it offers.</p>
+        <span class="blog-more">Read More</span>
+      </div>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-thumb">
+        <div class="blog-thumb-inner bt3">
+          <!-- Replace with: <img src="blog/post3.jpg" alt="Spiti Valley"> -->
+        </div>
+      </div>
+      <div class="blog-body">
+        <p class="blog-meta">Travel · January 2025</p>
+        <h3 class="blog-title">Spiti in Winter: When the Valley Freezes Over</h3>
+        <p class="blog-excerpt">At 4,000 metres, even light behaves differently — colder, sharper, unforgiving. And yet, in that severity, there is extraordinary beauty.</p>
+        <span class="blog-more">Read More</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- =============================================
+     CONTACT
+     ============================================= -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <span class="s-tag">Contact</span>
+    <div class="s-rule"></div>
+    <h2 class="s-title" style="margin-bottom:26px">Let's Work<br>Together</h2>
+    <p class="contact-intro">Open to editorial commissions, exhibitions, and collaborations that tell meaningful stories.</p>
+    <div class="c-row">
+      <span class="c-label">Email</span>
+      <span class="c-val">abc@gmail.com</span>
+    </div>
+    <div class="c-row">
+      <span class="c-label">Based In</span>
+      <span class="c-val">India</span>
+    </div>
+    <div class="c-row">
+      <span class="c-label">Available For</span>
+      <span class="c-val">Editorial · Commercial · Exhibitions<br>Fine Art Prints · Workshops</span>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <form class="contact-form" id="contactForm">
+      <div class="f-group">
+        <label class="f-label">Your Name</label>
+        <input type="text" class="f-input" placeholder="Full name" required>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Email Address</label>
+        <input type="email" class="f-input" placeholder="your@email.com" required>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Subject</label>
+        <input type="text" class="f-input" placeholder="What's this about?">
+      </div>
+      <div class="f-group">
+        <label class="f-label">Message</label>
+        <textarea class="f-input" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer>
+  <div class="f-logo">Deepak Rao</div>
+  <p class="f-copy">© 2025 Deepak Rao Photography. All rights reserved.</p>
+  <div class="f-social">
+    <a href="#" aria-label="Instagram">Instagram</a>
+    <a href="#" aria-label="Behance">Behance</a>
+    <a href="#" aria-label="500px">500px</a>
+  </div>
+</footer>
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+/* ── CURSOR ── */
+const cursorDot  = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top  = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * .13; ry += (my - ry) * .13;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.masonry-item,.blog-card,input,textarea').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursorDot.style.width = cursorDot.style.height = '14px';
+    cursorRing.style.width = cursorRing.style.height = '50px';
+    cursorRing.style.borderColor = 'rgba(196,149,106,.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursorDot.style.width = cursorDot.style.height = '8px';
+    cursorRing.style.width = cursorRing.style.height = '32px';
+    cursorRing.style.borderColor = 'rgba(196,149,106,.5)';
+  });
+});
+
+/* ── NAVIGATION ── */
+const mainNav = document.getElementById('mainNav');
+const navAnchors = document.querySelectorAll('.nav-links a');
+const hamburger  = document.getElementById('hamburger');
+const mobileNav  = document.getElementById('mobileNav');
+
+window.addEventListener('scroll', () => {
+  mainNav.classList.toggle('scrolled', window.scrollY > 60);
+  updateActiveLink();
+});
+
+function updateActiveLink() {
+  const ids = ['home','gallery','about','blog','contact'];
+  let cur = 'home';
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 220) cur = id;
+  });
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+}
+
+// Smooth scroll for all internal links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth' });
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('open');
+  });
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+document.querySelectorAll('.mn-link').forEach(l => {
+  l.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  });
+});
+
+/* ── HERO SLIDESHOW ── */
+const slides = document.querySelectorAll('.slide');
+const dotsWrap = document.getElementById('slideDots');
+let cur = 0, timer;
+
+// Build dots
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(d);
+});
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsWrap.children[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dotsWrap.children[cur].classList.add('active');
+}
+
+function start() { timer = setInterval(() => goTo(cur + 1), 5200); }
+function stop()  { clearInterval(timer); }
+
+const homeSection = document.getElementById('home');
+homeSection.addEventListener('mouseenter', stop);
+homeSection.addEventListener('mouseleave', start);
+start();
+
+/* ── GALLERY DATA ──
+   To use your own images, replace the `gradient` property with
+   an image path like: img: 'gallery/landscape1.jpg'
+   Then update the generated HTML in the forEach below.
+*/
+const galleryData = [
+  { cat:'landscapes', label:'Landscapes', h:130, g:'radial-gradient(ellipse at 30% 62%, #a37040 0%, #4f2510 68%, #0e0b08 100%)' },
+  { cat:'portraits',  label:'Portraits',  h: 78, g:'radial-gradient(ellipse at 62% 42%, #7a5a4a 0%, #2a1208 68%, #0e0b08 100%)' },
+  { cat:'wildlife',   label:'Wildlife',   h:115, g:'radial-gradient(ellipse at 42% 72%, #5a7a3a 0%, #1a2508 68%, #0e0b08 100%)' },
+  { cat:'travel',     label:'Travel',     h: 88, g:'radial-gradient(ellipse at 72% 32%, #8b7a3a 0%, #2a2005 68%, #0e0b08 100%)' },
+  { cat:'street',     label:'Street',     h:122, g:'radial-gradient(ellipse at 52% 52%, #4a6a8b 0%, #0a1520 68%, #0e0b08 100%)' },
+  { cat:'landscapes', label:'Landscapes', h: 82, g:'radial-gradient(ellipse at 24% 74%, #c4956a 0%, #4a2810 68%, #0e0b08 100%)' },
+  { cat:'portraits',  label:'Portraits',  h:142, g:'radial-gradient(ellipse at 76% 28%, #9b6a5a 0%, #35180a 68%, #0e0b08 100%)' },
+  { cat:'wildlife',   label:'Wildlife',   h: 86, g:'radial-gradient(ellipse at 46% 56%, #6b8b5a 0%, #203010 68%, #0e0b08 100%)' },
+  { cat:'travel',     label:'Travel',     h:126, g:'radial-gradient(ellipse at 66% 44%, #7a6b3a 0%, #252008 68%, #0e0b08 100%)' },
+  { cat:'street',     label:'Street',     h: 72, g:'radial-gradient(ellipse at 36% 66%, #5a7a9b 0%, #10202a 68%, #0e0b08 100%)' },
+  { cat:'landscapes', label:'Landscapes', h:105, g:'radial-gradient(ellipse at 56% 36%, #b08055 0%, #3a2808 68%, #0e0b08 100%)' },
+  { cat:'portraits',  label:'Portraits',  h: 90, g:'radial-gradient(ellipse at 32% 70%, #8b5a45 0%, #2a1205 68%, #0e0b08 100%)' },
+  { cat:'wildlife',   label:'Wildlife',   h:132, g:'radial-gradient(ellipse at 70% 60%, #4a7a5a 0%, #102015 68%, #0e0b08 100%)' },
+  { cat:'travel',     label:'Travel',     h: 76, g:'radial-gradient(ellipse at 50% 50%, #9b8a5a 0%, #2a2510 68%, #0e0b08 100%)' },
+  { cat:'street',     label:'Street',     h:118, g:'radial-gradient(ellipse at 40% 40%, #6a8aab 0%, #151e25 68%, #0e0b08 100%)' },
+  { cat:'landscapes', label:'Landscapes', h: 96, g:'radial-gradient(ellipse at 62% 70%, #8b6a3a 0%, #2a1a08 68%, #0e0b08 100%)' },
+  { cat:'portraits',  label:'Portraits',  h:118, g:'radial-gradient(ellipse at 46% 36%, #7a4a3a 0%, #200a05 68%, #0e0b08 100%)' },
+  { cat:'wildlife',   label:'Wildlife',   h: 74, g:'radial-gradient(ellipse at 56% 64%, #5a8a4a 0%, #182508 68%, #0e0b08 100%)' },
+  { cat:'travel',     label:'Travel',     h:136, g:'radial-gradient(ellipse at 30% 42%, #ab8a4a 0%, #302008 68%, #0e0b08 100%)' },
+  { cat:'street',     label:'Street',     h: 92, g:'radial-gradient(ellipse at 70% 56%, #5a7ab0 0%, #101828 68%, #0e0b08 100%)' },
+];
+
+const grid = document.getElementById('masonryGrid');
+galleryData.forEach((item, i) => {
+  const el = document.createElement('div');
+  el.className = 'masonry-item';
+  el.dataset.cat = item.cat;
+  el.style.transitionDelay = (i % 6 * 80) + 'ms';
+  el.innerHTML = `
+    <div class="img-ph">
+      <div class="img-ph-inner" style="padding-bottom:${item.h}%;background:${item.g};">
+        <!--
+          TO ADD IMAGE: replace this div with
+          <img src="gallery/${item.cat}/${i+1}.jpg" alt="${item.label}">
+        -->
+        <div class="ph-inner-label">
+          <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <span>Add image</span>
+        </div>
+      </div>
+    </div>
+    <div class="item-overlay">
+      <span class="item-lbl">${item.label}</span>
+    </div>
+  `;
+  grid.appendChild(el);
+});
+
+// Category filter
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.masonry-item').forEach(item => {
+      item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+    });
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal, .masonry-item').forEach(el => revealObs.observe(el));
+
+/* ── CONTACT FORM ── */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sent ✓';
+  btn.style.background = '#5a8a4a';
+  btn.style.transform = 'none';
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3200);
+});
+</script>
+
+</body>
+</html>
